@@ -9,6 +9,9 @@
       derivative at some interior point. They are among the central tools of
       differential calculus.
     </p>
+
+    <p>The intervals in this section are all non-degenerated.</p>
+
   </introduction>
   <subsection xml:id="subsec-critical-points-and-rolle">
     <title>Critical Points and Rolle's Theorem</title>
@@ -186,10 +189,78 @@
           <md>f'(c)(g(b)-g(a))=g'(c)(f(b)-f(a)).</md></p>
       </proof>
     </theorem>
+
     <p>
       Taking <m>g(x)=x</m> in Cauchy's theorem recovers the ordinary Mean
       Value Theorem. So Cauchy's version is a genuine generalization rather
       than a separate result.
     </p>
+
+    <p>
+      Cauchy's Mean Value Theorem also yields the following version of
+      L'Hôpital's Rule for the indeterminate form <m>0/0</m>.
+    </p>
+
+    <proposition xml:id="LHopital">
+      <title>L'Hôpital's Rule: the <m>0/0</m> Case</title>
+      <statement>
+        <p>
+          Let <m>I</m> be an interval and let <m>x_0 \in I</m>. Suppose that
+        <ol>
+          <li>
+            <p><m>f,g \colon I \setminus \{x_0\} \to \R</m> are differentiable,</p>
+          </li>
+          <li>
+            <p><m>g'(x) \ne 0</m> and <m>g(x) \ne 0</m> for every
+            <m>x \in I \setminus \{x_0\}</m>, and</p>
+          </li>
+          <li>
+            <p><m>\ds \lim_{x \to x_0} f(x)=0=\lim_{x \to x_0} g(x)</m>.</p>
+          </li>
+        </ol>
+        </p>
+        <p>
+          If <m>\ds \lim_{x \to x_0} \frac{f'(x)}{g'(x)}=L</m>, where
+          <m>L \in \R \cup \{-\infty,+\infty\}</m>, then
+          <md>\lim_{x \to x_0} \frac{f(x)}{g(x)}=L.</md>
+          All limits are taken through points of <m>I</m>; in particular,
+          they are one-sided when <m>x_0</m> is an endpoint of <m>I</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Extend <m>f</m> and <m>g</m> to <m>x_0</m> by setting
+          <m>f(x_0)=g(x_0)=0</m>. The assumed limits make these extensions
+          continuous at <m>x_0</m>. Since differentiability implies
+          continuity at every other point, both extensions are continuous
+          on <m>I</m>.
+        </p>
+        <p>
+          Let <m>(x_n)</m> be any sequence in
+          <m>I \setminus \{x_0\}</m> such that <m>x_n \to x_0</m>.
+          For each <m>n</m>, the closed interval with endpoints <m>x_n</m>
+          and <m>x_0</m> lies in <m>I</m>. On this interval, the extensions
+          are continuous and are differentiable in its interior. By
+          <xref ref="thm-cauchy-mean-value-theorem"/>, there is a point
+          <m>c_n</m> strictly between <m>x_n</m> and <m>x_0</m> such that
+          <md>f'(c_n)(g(x_n)-g(x_0))
+          =g'(c_n)(f(x_n)-f(x_0)).</md>
+          Since <m>f(x_0)=g(x_0)=0</m>, and both <m>g(x_n)</m> and
+          <m>g'(c_n)</m> are nonzero, we may divide to obtain
+          <md>\frac{f(x_n)}{g(x_n)}=\frac{f'(c_n)}{g'(c_n)}.</md>
+        </p>
+        <p>
+          Moreover,
+          <md>0 \lt |c_n-x_0| \lt |x_n-x_0| \to 0,</md>
+          so <m>c_n \to x_0</m> through points different from <m>x_0</m>.
+          The assumed limit of the derivative quotient therefore gives
+          <md>\frac{f(x_n)}{g(x_n)}=\frac{f'(c_n)}{g'(c_n)} \to L.</md>
+          Since <m>(x_n)</m> was arbitrary, the sequential criterion for
+          limits yields the result. The same argument applies when
+          <m>L=+\infty</m> or <m>L=-\infty</m>, using the corresponding
+          sequential criterion for an infinite limit.
+        </p>
+      </proof>
+    </proposition>
   </subsection>
 </section>
