@@ -210,5 +210,22 @@
         </p>
       </statement>
     </exercise>
+    <exercise xml:id="ex-differentiation-lhopital-caratheodory">
+      <title>The <m>0/0</m> Case via Carathéodory's Criterion</title>
+      <statement>
+        <p>
+          Let <m>I</m> be a nondegenerate interval, let <m>x_0 \in I</m>,
+          and let <m>f,g \colon I \to \R</m> be differentiable at
+          <m>x_0</m>. Assume that <m>f(x_0)=g(x_0)=0</m> and
+          <m>g'(x_0)\ne 0</m>. Use
+          <xref ref="prop-caratheodory-criterion"/> to prove that
+          <m>g(x)\ne 0</m> for all <m>x \in I</m> sufficiently close to,
+          but different from, <m>x_0</m>, and that
+          <md>\lim_{x\to x_0}\frac{f(x)}{g(x)}
+          =\frac{f'(x_0)}{g'(x_0)}.</md>
+          The limit is taken through points of <m>I</m>.
+        </p>
+      </statement>
+    </exercise>
   </exercises>
 </chapter>

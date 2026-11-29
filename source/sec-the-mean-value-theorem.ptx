@@ -262,5 +262,11 @@
         </p>
       </proof>
     </proposition>
+    
+    <p>
+       This case of L'Hôpital's Rule has a much simpler proof using
+       Carathéodory's criterion if both <m>f</m> and <m>g</m> are differentiable
+       at <m>x_0</m>. We leave it as an exercise for the reader.
+    </p>
   </subsection>
 </section>
