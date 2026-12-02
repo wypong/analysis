@@ -31,9 +31,9 @@
       and differentiability at <m>b</m> means the existence of the left-hand
       limit
       <md>\lim_{x\to b^-}\frac{f(x)-f(b)}{x-b}.</md>
-      We say that <m>f</m> is <term>differentiable on</term><idx>differentiable on an interval</idx>
-      an interval if it is differentiable at each point of the interval, with
-      this endpoint convention when needed.
+      We say that <m>f</m> is <term>differentiable on</term><idx>differentiable on a set</idx>
+      <m>S</m> if it is differentiable at every point of <m>S</m>, with
+      this endpoint convention when <m>S</m> is an interval.
     </p>
     <example xml:id="eg-derivative-of-square">
       <statement>
@@ -53,11 +53,18 @@
           <m>(|x|-|0|)/(x-0)=-1</m>. Since the left and right limits are
           different, the derivative at <m>0</m> does not exist.
         </p>
+
         <figure xml:id="fig-abs-not-differentiable">
-          <caption>The graph of <m>|x|</m> has a corner at <m>0</m>, so there is no single tangent slope there.</caption>
-          <image width="44%">
-            <shortdescription>The graph of y equals absolute value of x has a V-shape with vertex at the origin.</shortdescription>
-            <latex-image>
+
+	<caption>The graph of <m>|x|</m> has a corner at <m>0</m>, so there
+	is no single tangent slope there.</caption>
+
+	<image width="44%">
+
+	<shortdescription>The graph of y equals absolute value of x has a
+	V-shape with vertex at the origin.</shortdescription>
+
+	    <latex-image>
 \begin{tikzpicture}
 \begin{axis}[
   width=7cm,
@@ -80,7 +87,7 @@
     </example>
   </subsection>
   <subsection xml:id="subsec-caratheodory-criterion">
-    <title>Carathéodory's Criterion</title>
+    <title><m>\text{Carath\'{e}odory}</m>'s Criterion</title>
     <p>
       The derivative is defined as a limit of quotients, but there is another
       viewpoint that is often more flexible: differentiability at <m>c</m>
@@ -88,7 +95,7 @@
       is continuous at <m>c</m>.
     </p>
     <proposition xml:id="prop-caratheodory-criterion">
-      <title>Carathéodory's Criterion</title>
+      <title><m>\text{Carath\'{e}odory}</m>'s Criterion</title>
       <statement>
         <p>
           Let <m>S \subseteq \R</m>, let <m>f \colon S \to \R</m>, and let
@@ -128,15 +135,18 @@
       </proof>
     </proposition>
     <p>
-      Since Carathéodory's Criterion is equivalent to the classical limit
+      Since <m>\text{Carath\'{e}odory}</m>'s Criterion is equivalent to the classical limit
       definition of differentiability, we will use these two formulations
       interchangeably.
     </p>
     <proposition xml:id="prop-differentiable-implies-continuous">
       <statement>
         <p>
-          If <m>f</m> is differentiable at <m>c</m>, then <m>f</m> is
-          continuous at <m>c</m>.
+          Let <m>S \subseteq \R</m>, let <m>f \colon S \to \R</m>, and let
+          <m>c \in S</m> be a cluster point of <m>S</m>. If <m>f</m> is
+          differentiable at <m>c</m>, then <m>f</m> is continuous at <m>c</m>.
+          Consequently, if <m>f</m> is differentiable on <m>S</m>, then
+          <m>f</m> is continuous on <m>S</m>.
         </p>
       </statement>
       <proof>
@@ -147,15 +157,45 @@
           The function <m>x \mapsto x-c</m> is continuous, so
           <m>x \mapsto \varphi(x)(x-c)</m> is continuous at <m>c</m> by
           <xref ref="prop-algebra-of-continuous-functions"/>. Therefore
-          <m>f</m> is continuous at <m>c</m>.
+          <m>f</m> is continuous at <m>c</m>. Applying this argument at every
+          point of <m>S</m> proves the final assertion.
         </p>
       </proof>
     </proposition>
+    <remark xml:id="rem-differentiability-at-endpoints">
+      <p>
+        Let <m>f \colon [a,b] \to \R</m>, where <m>a \lt b</m>.
+        Differentiability at <m>a</m> is traditionally called
+        <term>right-differentiability</term>, and differentiability at
+        <m>b</m> is called <term>left-differentiability</term>.
+        In <m>\text{Carath\'{e}odory}</m>'s formulation, the auxiliary function depends on
+        the endpoint: differentiability at both endpoints is equivalent to
+        the existence of functions <m>\varphi_a,\varphi_b \colon [a,b] \to \R</m>
+        such that, for every <m>x \in [a,b]</m>,
+        <md>f(x)-f(a)=\varphi_a(x)(x-a)
+          \quad\text{and}\quad
+          f(x)-f(b)=\varphi_b(x)(x-b),</md>
+        with
+        <md>\lim_{x\to a^+}\varphi_a(x)=\varphi_a(a)
+          \quad\text{and}\quad
+          \lim_{x\to b^-}\varphi_b(x)=\varphi_b(b).</md>
+        In that case, <m>f'(a)=\varphi_a(a)</m> and
+        <m>f'(b)=\varphi_b(b)</m>.
+      </p>
+      <p>
+        Thus, the preceding proposition also applies at the endpoints:
+        right-differentiability at <m>a</m> implies right-continuity there,
+        and left-differentiability at <m>b</m> implies left-continuity there.
+        These are precisely the endpoint continuity conditions for a function
+        on <m>[a,b]</m>.
+      </p>
+    </remark>
   </subsection>
+
   <subsection xml:id="subsec-rules-of-differentiation">
     <title>Rules of Differentiation</title>
     <p>
-      Carathéodory's criterion is especially effective for proving the
+      <m>\text{Carath\'{e}odory}</m>'s criterion is especially effective for proving the
       differentiation rules. The point is that differentiability has been
       converted into a factorization statement, and such factorizations are
       easy to combine.

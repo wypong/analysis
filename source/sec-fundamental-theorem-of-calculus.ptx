@@ -95,7 +95,7 @@
             \end{aligned}
           </md>
           Thus <m>\varphi(x) \to \varphi(x_0)</m> as <m>x \to x_0</m>, so
-          <m>\varphi</m> is continuous at <m>x_0</m>. By Carathéodory's
+          <m>\varphi</m> is continuous at <m>x_0</m>. By <m>\text{Carath\'{e}odory}</m>'s
           Criterion (<xref ref="prop-caratheodory-criterion"/>), it follows
           that <m>F</m> is differentiable at <m>x_0</m> and
           <m>F'(x_0)=\varphi(x_0)=f(x_0)</m>.

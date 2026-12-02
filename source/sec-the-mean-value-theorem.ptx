@@ -198,11 +198,11 @@
 
     <p>
       Cauchy's Mean Value Theorem also yields the following version of
-      L'Hôpital's Rule for the indeterminate form <m>0/0</m>.
+      <m>\text{L'H\^{o}pital}</m>'s Rule for the indeterminate form <m>0/0</m>.
     </p>
 
     <proposition xml:id="LHopital">
-      <title>L'Hôpital's Rule: the <m>0/0</m> Case</title>
+      <title><m>\text{L'H\^{o}pital}</m>'s Rule: the <m>0/0</m> Case</title>
       <statement>
         <p>
           Let <m>I</m> be an interval and let <m>x_0 \in I</m>. Suppose that
@@ -264,8 +264,8 @@
     </proposition>
     
     <p>
-       This case of L'Hôpital's Rule has a much simpler proof using
-       Carathéodory's criterion if both <m>f</m> and <m>g</m> are differentiable
+       This case of <m>\text{L'H\^{o}pital}</m>'s Rule has a much simpler proof using
+       <m>\text{Carath\'{e}odory}</m>'s criterion if both <m>f</m> and <m>g</m> are differentiable
        at <m>x_0</m>. We leave it as an exercise for the reader.
     </p>
   </subsection>

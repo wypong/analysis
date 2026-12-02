@@ -211,7 +211,7 @@
       </statement>
     </exercise>
     <exercise xml:id="ex-differentiation-lhopital-caratheodory">
-      <title>The <m>0/0</m> Case via Carathéodory's Criterion</title>
+      <title>The <m>0/0</m> Case via <m>\text{Carath\'{e}odory}</m>'s Criterion</title>
       <statement>
         <p>
           Let <m>I</m> be a nondegenerate interval, let <m>x_0 \in I</m>,

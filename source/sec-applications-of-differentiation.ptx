@@ -41,7 +41,7 @@
           We prove the increasing case; the decreasing case follows by
           applying the same argument to <m>-f</m>. First suppose that
           <m>f</m> is increasing on <m>I</m>. Fix <m>c \in I</m>. By
-          Carathéodory's Criterion
+          <m>\text{Carath\'{e}odory}</m>'s Criterion
           (<xref ref="prop-caratheodory-criterion"/>), there exists a function
           <m>\varphi \colon I \to \R</m>, continuous at <m>c</m>, such
           that <md>f(x)-f(c)=\varphi(x)(x-c)</md> for all <m>x \in I</m>,
@@ -239,7 +239,7 @@
       </statement>
       <proof>
         <p>
-          We prove the first statement. Apply Carathéodory's Criterion
+          We prove the first statement. Apply <m>\text{Carath\'{e}odory}</m>'s Criterion
           (<xref ref="prop-caratheodory-criterion"/>) to <m>f'</m> at
           <m>x_0</m>. Then there exists a function <m>\psi</m>, continuous at
           <m>x_0</m>, such that
@@ -266,9 +266,10 @@
       <title>Darboux's Theorem</title>
       <statement>
         <p>
-          Let <m>f \colon [a,b] \to \R</m> be differentiable on <m>[a,b]</m>.
-          If <m>\lambda</m> lies between <m>f'(a)</m> and <m>f'(b)</m>, then
-          there exists <m>c \in (a,b)</m> such that
+          Let <m>a \lt b</m>, and let <m>f \colon [a,b] \to \R</m> be
+          differentiable on <m>[a,b]</m>. If <m>\lambda</m> lies strictly
+          between <m>f'(a)</m> and <m>f'(b)</m>, then there exists
+          <m>c \in (a,b)</m> such that
           <md>f'(c)=\lambda.</md></p>
       </statement>
       <proof>
@@ -279,7 +280,7 @@
 	  <m>f'(a) \lt 0 \lt f'(b)</m>.
 	</p>
         <p>
-	  Since <m>f</m> is differentiable at <m>a</m>, Carathéodory's
+	  Since <m>f</m> is differentiable at <m>a</m>, <m>\text{Carath\'{e}odory}</m>'s
 	  Criterion (<xref ref="prop-caratheodory-criterion"/>) gives a
 	  function <m>\varphi_a</m>, continuous at <m>a</m>, such that
 	  <md>
@@ -293,7 +294,7 @@
         </p>
         <p>
 	  A similar argument at <m>b</m> shows that <m>b</m> is not a minimum
-	  point either. Indeed, Carathéodory's Criterion gives a function
+	  point either. Indeed, <m>\text{Carath\'{e}odory}</m>'s Criterion gives a function
 	  <m>\varphi_b</m>, continuous at <m>b</m>, such that
 	  <md>
 	    f(x)-f(b)=\varphi_b(x)(x-b)
@@ -305,10 +306,13 @@
 	  <m>f</m>.
 	</p>
         <p>
-	  By the Extreme Value Theorem (<xref ref="thm-extreme-value-theorem"/>), <m>f</m> attains its
-	  minimum value at some point <m>c \in [a,b]</m>. Thus, we must
-	  have <m>c \in (a,b)</m>. The Critical Point Theorem (<xref ref="prop-critical-point-theorem"/>) then gives <m>f'(c)=0</m>, as
-	  required.
+          Since differentiability implies continuity, <m>f</m> is continuous
+          on <m>[a,b]</m>. By the Extreme Value Theorem
+          (<xref ref="thm-extreme-value-theorem"/>), <m>f</m> attains its
+          minimum at some point <m>c \in [a,b]</m>. Neither endpoint is a
+          minimum point, so <m>c \in (a,b)</m>. The Critical Point Theorem
+          (<xref ref="prop-critical-point-theorem"/>) then gives
+          <m>f'(c)=0</m>, as required.
 	</p>
       </proof>
     </theorem>
@@ -323,8 +327,9 @@
       <title>Integral Mean Value Theorem</title>
       <statement>
         <p>
-          Assume the basic properties of the definite integral. If
-          <m>f \colon [a,b] \to \R</m> is continuous, then there exists
+          Assume the basic properties of the definite integral. Let
+          <m>a \lt b</m>. If <m>f \colon [a,b] \to \R</m> is continuous,
+          then there exists
           <m>c \in [a,b]</m> such that
           <md>\int_a^b f(x)\,dx = f(c)(b-a).</md></p>
       </statement>
@@ -348,12 +353,21 @@
         </p>
       </proof>
     </proposition>
+    <remark xml:id="rem-integral-mean-value-reversed-limits">
+      <p>
+        The same identity holds with reversed limits. If <m>b \lt a</m> and
+        <m>f</m> is continuous on <m>[b,a]</m>, the Integral Mean Value
+        Theorem gives a point <m>c \in [b,a]</m> such that
+        <md>\int_a^b f(t)\,dt=-\int_b^a f(t)\,dt
+          =-f(c)(a-b)=f(c)(b-a).</md>
+      </p>
+    </remark>
     <theorem xml:id="thm-ftc-special-case">
       <title>Fundamental Theorem of Calculus (Special Case)</title>
       <statement>
         <p>
-          Assume the basic properties of the definite integral. If
-          <m>f \colon [a,b] \to \R</m> is continuous and
+          Assume the basic properties of the definite integral. Let
+          <m>a \lt b</m>. If <m>f \colon [a,b] \to \R</m> is continuous and
           <md>F(x)=\int_a^x f(t)\,dt,</md>
           then <m>F</m> is differentiable on <m>[a,b]</m> and
           <md>F'(x)=f(x)</md>
@@ -362,72 +376,89 @@
       </statement>
       <proof>
         <p>
-          Fix <m>x \in [a,b]</m>. Let <m>h \neq 0</m> be small enough that
-          <m>x+h \in [a,b]</m>. Then
-          <md>F(x+h)-F(x)=\int_x^{x+h} f(t)\,dt.</md>
-          By the Integral Mean Value Theorem
-          (<xref ref="prop-integral-mean-value-theorem"/>), there exists a
-          point <m>c_h</m> between <m>x</m> and <m>x+h</m> such that
-          <md>\int_x^{x+h} f(t)\,dt = f(c_h)h.</md>
-          Therefore
-          <md>\frac{F(x+h)-F(x)}{h}=f(c_h).</md></p>
+          Fix <m>c \in [a,b]</m>. We will show that <m>F</m> is
+          differentiable at <m>c</m> and that <m>F'(c)=f(c)</m>. Define
+          <md>\varphi_c(x)=\begin{cases}
+            \dfrac{F(x)-F(c)}{x-c} &amp; \text{if } x\neq c,\\
+            f(c) &amp; \text{if } x=c.
+          \end{cases}</md>
+          Then <m>F(x)-F(c)=\varphi_c(x)(x-c)</m> for every
+          <m>x \in [a,b]</m>. By
+          <m>\text{Carath\'{e}odory}</m>'s Criterion
+          (<xref ref="prop-caratheodory-criterion"/>), it remains to show
+          that <m>\varphi_c</m> is continuous at <m>c</m>.
+        </p>
         <p>
-          Since <m>c_h</m> lies between <m>x</m> and <m>x+h</m>, we have
-          <m>c_h \to x</m> as <m>h \to 0</m>. By continuity of <m>f</m>,
-          <m>f(c_h) \to f(x)</m>. Hence
-          <md>\lim_{h\to 0}\frac{F(x+h)-F(x)}{h}=f(x),</md>
-          so <m>F'(x)=f(x)</m>.
+          Let <m>(x_n)</m> be any sequence in <m>[a,b]</m> converging to
+          <m>c</m>. For each <m>n</m> with <m>x_n\neq c</m>, the Integral
+          Mean Value Theorem (<xref ref="prop-integral-mean-value-theorem"/>),
+          including its reversed-limits version, gives a point <m>z_n</m>
+          in the closed interval with endpoints <m>c</m> and <m>x_n</m>
+          such that
+          <md>F(x_n)-F(c)=\int_c^{x_n} f(t)\,dt
+            =f(z_n)(x_n-c).</md>
+          Dividing by <m>x_n-c\neq 0</m> gives
+          <m>\varphi_c(x_n)=f(z_n)</m>. If <m>x_n=c</m>, set <m>z_n=c</m>;
+          then the same equality holds by the definition of
+          <m>\varphi_c(c)</m>.
+        </p>
+        <p>
+          For every <m>n</m>,
+          <md>|z_n-c|\le |x_n-c|\to 0,</md>
+          so <m>z_n\to c</m>. By continuity of <m>f</m> at <m>c</m>,
+          <md>\varphi_c(x_n)=f(z_n)\to f(c)=\varphi_c(c).</md>
+          Since <m>(x_n)</m> was arbitrary, the sequential characterization
+          of continuity (<xref ref="prop-sequential-characterization-of-continuity"/>)
+          shows that <m>\varphi_c</m> is continuous at <m>c</m>.
+          Hence <m>F</m> is differentiable at <m>c</m>, with
+          <m>F'(c)=\varphi_c(c)=f(c)</m>. Since <m>c</m> was arbitrary,
+          the result holds throughout <m>[a,b]</m>, with one-sided
+          derivatives at the endpoints.
         </p>
       </proof>
     </theorem>
+
     <p>
-      This theorem is only a preview. In the integration chapter we prove the
-      more general second form of the Fundamental Theorem of Calculus
-      (<xref ref="thm-ftc-second-form"/>), where the integrand is assumed only
-      to be Riemann integrable and the conclusion is differentiability at
-      points of continuity of the integrand.
+      In the integration chapter we will prove a more general second form of
+      the Fundamental Theorem of Calculus (<xref ref="thm-ftc-second-form"/>),
+      where the integrand is assumed only to be Riemann integrable and the
+      conclusion is differentiability at points of continuity of the integrand.
     </p>
     <corollary xml:id="cor-newton-leibniz-special-case">
       <statement>
         <p>
-          Assume the basic properties of the definite integral. If
-          <m>f \colon [a,b] \to \R</m> is continuous and <m>F</m> is any
-          antiderivative of <m>f</m> on <m>[a,b]</m>, then
-          <md>\int_a^b f(x)\,dx = F(b)-F(a).</md></p>
+          Assume the basic properties of the definite integral. Let
+          <m>a \lt b</m>. If <m>f \colon [a,b] \to \R</m> is continuous and
+          <m>F</m> is any antiderivative of <m>f</m> on <m>[a,b]</m>, then
+          <md>\int_a^b f(x)\,dx=F(b)-F(a).</md>
+        </p>
       </statement>
       <proof>
         <p>
           Let <m>F_a(x)=\int_a^x f(t)\,dt</m>. By the Fundamental Theorem
           of Calculus (Special Case) (<xref ref="thm-ftc-special-case"/>),
-          both <m>F</m> and <m>F_a</m> are antiderivatives of <m>f</m>
-          on <m>[a,b]</m>. Hence <m>(F-F_a)'(x)=0</m> for every <m>x \in
+          <m>F_a'=f</m> on <m>[a,b]</m>. Since also <m>F'=f</m> by
+          hypothesis, <m>(F-F_a)'(x)=0</m> for every <m>x \in
           (a,b)</m>. By <xref ref="cor-derivative-zero-implies-constant"/>,
           the function <m>F-F_a</m> is constant on <m>(a,b)</m>. Since both
-          <m>F_a</m> and <m>F</m> are continuous on <m>[a,b]</m>, it follows
+          <m>F_a</m> and <m>F</m> are differentiable, hence continuous, on
+          <m>[a,b]</m>, it follows
           that <m>F-F_a</m> is constant on all of <m>[a,b]</m>.
         </p>
         <p>
-	  Evaluating at <m>x=a</m>, we obtain
-	  <md>
-	    F(a)-F_a(a)=F(a),
-	  </md>
-	  because <m>F_a(a)=\int_a^a f(t)\,dt=0</m>. Therefore
-	  <m>F(x)-F_a(x)=F(a)</m> for every <m>x \in [a,b]</m>. Setting
-	  <m>x=b</m> gives
-	  <md>
-	    F(b)-\int_a^b f(t)\,dt = F(a),
-	  </md>
-	  and rearranging yields
-	  <md>
-	    \int_a^b f(x)\,dx = F(b)-F(a).
-	  </md></p>
+          Evaluating at <m>x=a</m> shows that this constant is
+          <m>F(a)-F_a(a)=F(a)</m>, because
+          <m>F_a(a)=\int_a^a f(t)\,dt=0</m>. Thus
+          <m>F(x)-F_a(x)=F(a)</m> for every <m>x \in [a,b]</m>. Setting
+          <m>x=b</m> and rearranging gives
+          <md>\int_a^b f(x)\,dx=F(b)-F(a).</md>
+        </p>
       </proof>
     </corollary>
     <p>
       Likewise, the integration chapter proves the more general first form of
-      the Fundamental Theorem of Calculus
-      (<xref ref="thm-ftc-first-form"/>) and the corresponding
-      Newton-Leibniz formula (<xref ref="cor-newton-leibniz-ftc"/>).
+      the Fundamental Theorem of Calculus (<xref ref="thm-ftc-first-form"/>)
+      and the corresponding Newton-Leibniz formula (<xref ref="cor-newton-leibniz-ftc"/>).
     </p>
   </subsection>
 </section>
