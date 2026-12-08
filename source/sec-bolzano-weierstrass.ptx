@@ -251,8 +251,9 @@
     </statement>
     <proof>
       <p>
-        The middle inequality is trivial. We will proof the right inequality.
-	The left inequality has a similar proof, left as exercise. Let
+        The middle inequality follows from the definitions. We prove the
+        right inequality and leave the analogous proof of the left
+        inequality as an exercise. Let
 
         <md>
           L := \limsup_n \left|\frac{x_{n+1}}{x_n}\right|
@@ -268,24 +269,48 @@
         <md>
           \left|\frac{x_{n+1}}{x_n}\right| \lt L'
         </md>
-        for every <m>n\ge N</m>. So by dropping finitely many terms, we can
-	assume the above inequality holds for every <m>n</m>. Thus, for every
-	<m>n \gt 1</m>,
-        
-	<md>
-	\left| \frac{x_{n}}{x_1}\right| = \left| \frac{x_{n}}{x_{n-1}}\right|
-	  \cdots \left| \frac{x_{2}}{x_1}\right| \lt (L')^{n-1}.
-	</md> and so <md> |x_n|^{1/n} \lt c_n:=(L')^{1-1/n}|x_1|^{1/n}.  </md></p>
+        for every <m>n\ge N</m>. Set <m>y_j=x_{N+j-1}</m> for
+        <m>j\ge 1</m>. The ratios of <m>(y_j)</m> form a tail of the
+        original ratio sequence, so their limit superior is still <m>L</m>.
+        For every <m>j\ge 2</m>, multiplying the ratio bounds gives
+        <md>
+          \left|\frac{y_j}{y_1}\right|
+          = \left|\frac{y_j}{y_{j-1}}\right|
+            \cdots\left|\frac{y_2}{y_1}\right|
+          \lt (L')^{j-1}.
+        </md>
+        Thus, writing <m>a_j=|y_j|^{1/j}</m>, we have
+        <m>a_j\le L'(|y_1|/L')^{1/j}</m> for every <m>j\ge 1</m>.
+        By <xref ref="prop-nth-root-sequence-test"/>, the upper bound
+        tends to <m>L'</m>. In particular, <m>(a_j)</m> is bounded and
+        <m>\limsup_j a_j\le L'</m>.
+      </p>
       <p>
-	 Thus, since <m>c_n = L' \left( \frac{|x_1|}{L'} \right)^{1/n}</m>,
-	 <xref ref="prop-nth-root-sequence-test"/> implies that <m>c_n \to
-	 L'</m>. Hence <m>(|x_n|^{1/n})</m> is a bounded sequence
-	 and so, by the Bolzano-Weierstrass theorem, contains a subsequence
-	 <m>(|x_{n_k}|^{1/n_k})</m> the converges to <m>s</m>. Finally,
-	 since <md>
-	       |x_{n_k}|^{1/n_k} \le c_{n_k}
-	 </md> for each <m>k</m>, letting <m>k \to \infty</m>, we conclude
-	 that <m>s \le L'</m>.
+        To compare with the original root sequence, set
+        <m>p_j=j/(N+j-1)</m>. Then
+        <m>|x_{N+j-1}|^{1/(N+j-1)}=a_j^{p_j}</m> and <m>p_j\to 1</m>.
+        We claim that <m>a_j^{p_j}-a_j\to 0</m>. Otherwise, for some
+        <m>\varepsilon\gt 0</m> the absolute difference would be at least
+        <m>\varepsilon</m> along a subsequence. Since <m>(a_j)</m> is
+        bounded, the Bolzano-Weierstrass theorem gives a further subsequence
+        along which <m>a_j\to a</m> for some <m>a\ge 0</m>. Along these
+        indices, if <m>a\gt 0</m>, then eventually
+        <m>a/2\le a_j\le 2a</m>. Taking <m>(N+j-1)</m>th roots and
+        applying <xref ref="prop-nth-root-sequence-test"/> gives
+        <m>a_j^{1/(N+j-1)}\to 1</m>. Hence
+        <m>a_j^{p_j}=a_j/(a_j^{1/(N+j-1)})^{N-1}\to a</m>.
+        If <m>a=0</m>, then
+        eventually <m>0\lt a_j\le 1</m> and <m>p_j\ge 1/2</m>, so
+        <m>0\le a_j^{p_j}\le \sqrt{a_j}\to 0</m>. In either case the
+        difference tends to zero, a contradiction.
+      </p>
+      <p>
+        Therefore the two root sequences have the same limit superior:
+        for any <m>\varepsilon\gt 0</m>, the suprema of their sufficiently
+        late tails differ by at most <m>\varepsilon</m>. Since
+        <m>(a_j^{p_j})</m> is a tail of the original root sequence, this
+        gives <m>s=\limsup_j a_j\le L'</m>. As <m>L'\gt L</m> was
+        arbitrary, <m>s\le L</m>.
       </p>
     </proof>
   </theorem>
