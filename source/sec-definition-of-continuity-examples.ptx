@@ -206,7 +206,7 @@ xml:id="sec-definition-of-continuity-examples">
         <figure xml:id="fig-unit-circle-sine-continuity">
           <caption>A unit-circle sector and its inscribed and circumscribed right triangles.</caption>
           <image width="50%">
-            <shortdescription>The unit circular sector OAP lies between triangles OQP and OAT. Q lies below P on OA; T lies above A on the tangent line and on the ray OP. The angle AOP is h.</shortdescription>
+            <shortdescription>Unit-circle sector OAP contains triangle OQP and lies inside triangle OAT. Angle AOP is h.</shortdescription>
             <latex-image>
 \begin{tikzpicture}[scale=4]
   \coordinate (O) at (0,0);

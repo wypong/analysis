@@ -493,7 +493,7 @@
         <figure xml:id="fig-inverse-theorem-oscillating-function">
           <caption>The graph of <m>f(x)=x+x^2\sin(1/x)</m>, with <m>f(0)=0</m>.</caption>
           <image width="44%">
-            <shortdescription>A blue curve passes through the origin and oscillates around the line y equals x, with oscillations shrinking toward the origin.</shortdescription>
+            <shortdescription>A blue curve passes through the origin and oscillates around y equals x with shrinking amplitude near the origin.</shortdescription>
             <latex-image>
 \begin{tikzpicture}
 \begin{axis}[

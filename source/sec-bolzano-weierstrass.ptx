@@ -11,23 +11,108 @@
        \inf S_{k} \le \inf S_{k+1} \le \sup S_{k+1} \le \sup S_{k}
   </md>
   
-    as extended real numbers. Since any two of the sets <m>S_k</m> differ by
-    only finitely many terms, either all of them are bounded or none of them
-    is. In the bounded case, the real sequence <m>(\sup S_k)_k</m> is
-    decreasing and bounded below by <m>\inf S_1</m>. By the Monotone
-    Convergence Theorem, this sequence has a limit. That limit is called the
+    as extended real numbers. We define the
     <term>limit superior</term><idx><h>sequence</h><h>limit superior</h></idx>
-    of <m>(x_n)</m> and is denoted by <m>\limsup x_n</m>. Likewise, the
+    and
     <term>limit inferior</term><idx><h>sequence</h><h>limit inferior</h></idx>
-    of <m>(x_n)</m> is defined to be the limit of the real sequence
-    <m>(\inf S_k)_k</m>.
+    of <m>(x_n)</m> by
+    <md>
+      \limsup x_n := \inf_k \sup S_k
+      \qquad\text{and}\qquad
+      \liminf x_n := \sup_k \inf S_k,
+    </md>
+    where the infima and suprema are taken in the extended real numbers.
+    By monotonicity, these are the extended-real limits of
+    <m>(\sup S_k)_k</m> and <m>(\inf S_k)_k</m>, respectively. If
+    <m>(x_n)</m> is bounded, both limits are finite by the Monotone
+    Convergence Theorem.
   </p>
-  <p>
-    If the sets <m>S_k</m> are not bounded above, then each
-    <m>\sup S_k = +\infty</m>, and we define <m>\limsup x_n = +\infty</m>.
-    Likewise, if the sets <m>S_k</m> are not bounded below, then each
-    <m>\inf S_k = -\infty</m>, and we define <m>\liminf x_n = -\infty</m>.
-  </p>
+
+  <example xml:id="eg-limit-superior-and-limit-inferior">
+    <title>Computing Limit Superiors and Limit Inferiors</title>
+    <statement>
+      <p>Find the limit superior and limit inferior of each sequence.</p>
+      <p>
+        <ol marker="(a)">
+          <li><m>x_n=\cos(n\pi/3)</m>.</li>
+          <li><m>x_n=-n</m>.</li>
+          <li><m>x_n=(-1)^n/n</m>.</li>
+          <li><m>x_n=n</m> for odd <m>n</m> and <m>x_n=1/n</m> for even <m>n</m>.</li>
+        </ol>
+      </p>
+    </statement>
+    <solution>
+      <p>
+        <ol marker="(a)">
+          <li>
+            <p>
+              The cosine sequence repeats every six terms. It equals <m>1</m>
+              at multiples of <m>6</m> and <m>-1</m> at indices of the form
+              <m>6j+3</m>. Every tail contains both values, and all terms
+              lie in <m>[-1,1]</m>. Thus <m>\sup S_k=1</m> and
+              <m>\inf S_k=-1</m> for every <m>k</m>, so
+              <m>\limsup x_n=1</m> and <m>\liminf x_n=-1</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              The largest term in <m>S_k</m> is <m>-k</m>, and the tail is
+              unbounded below. Hence <m>\sup S_k=-k</m> and
+              <m>\inf S_k=-\infty</m>. Since <m>-k\to-\infty</m>,
+              both <m>\limsup x_n</m> and <m>\liminf x_n</m> equal
+              <m>-\infty</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              For <m>n\ge k</m>, we have <m>|x_n|=1/n\le 1/k</m>. It
+              follows that <m>-1/k\le\inf S_k\le\sup S_k\le 1/k</m>.
+              Letting <m>k\to\infty</m> gives
+              <m>\limsup x_n=\liminf x_n=0</m>.
+            </p>
+          </li>
+          <li>
+            <p>
+              Each tail contains arbitrarily large odd indices, at which
+              <m>x_n=n</m>. It also contains arbitrarily large even
+              indices, at which <m>x_n=1/n</m> approaches <m>0</m>.
+              Since every term is positive, <m>\inf S_k=0</m>, while
+              <m>\sup S_k=+\infty</m>. Thus <m>\limsup x_n=+\infty</m>
+              and <m>\liminf x_n=0</m>.
+            </p>
+          </li>
+        </ol>
+      </p>
+    </solution>
+  </example>
+
+  <proposition xml:id="prop-unbounded-sequence-limsup-liminf">
+    <statement>
+      <p>
+        A sequence <m>(x_n)</m> is not bounded above (resp. below) if and only
+	if <m>\limsup x_n = +\infty</m> (resp. <m>\liminf x_n = -\infty</m>).
+      </p>
+    </statement>
+    <proof>
+      <p>
+        Suppose <m>(x_n)</m> is not bounded above. If some tail <m>S_k</m>
+        had an upper bound <m>B</m>, the maximum of
+        <m>\{B\}\cup\{x_j : j \lt k\}</m> would be an upper bound for the
+        whole sequence. Thus every tail is unbounded above, so
+        <m>\sup S_k=+\infty</m> for every <m>k</m> and
+        <m>\limsup x_n=+\infty</m>.
+      </p>
+      <p>
+        Conversely, if <m>(x_n)</m> has an upper bound <m>B</m>, then
+        <m>\sup S_k\le B</m> for every <m>k</m>, which gives
+        <m>\limsup x_n\le B</m>. This proves the equivalence for upper
+        bounds. Applying it to <m>(-x_n)</m> gives the equivalence for
+        lower bounds, since <m>\limsup(-x_n)=-\liminf x_n</m> by the
+        definitions.
+      </p>
+    </proof>
+  </proposition>
+
   <proposition xml:id="prop-convergent-iff-limsup-equals-liminf">
     <statement>
       <p>
@@ -91,80 +176,70 @@
 	of natural numbers and hence a subsequence <m>(x_{n_k})</m>
 	of <m>(x_n)</m>.
       </p>
+
       <p>
-	As a subsequence of the convergent sequence <m>(\sup S_n)</m>,
-	<m>(\sup S_{n_k+1})</m> also converges to <m>\limsup x_n</m> by <xref ref="prop-subsequence-of-convergent-sequence"/>. Since the sequence
+	As a subsequence of sequence <m>(\sup S_n)</m>, <m>(\sup S_{n_k+1})</m>
+	also converges to <m>\limsup x_n</m> by <xref
+	ref="prop-subsequence-of-convergent-sequence"/>. Since the sequence
 	<m>(\sup S_{n_k+1} - 1/k)</m> has the same limit, the squeeze lemma
 	applied to <xref ref="inductive-step"/> shows that <m>x_{n_{k+1}}
 	\to \limsup x_n</m>.
       </p>
     </proof>
   </theorem>
+  
   <p>
-    In fact, we proved a stronger statement: every bounded sequence
-    contains a subsequence that converges to its limit superior, and
-    likewise a subsequence that converges to its limit inferior. With a
-    slight modification of the proof, one can also show that if a sequence
-    is not bounded above (respectively, below), then it has a subsequence
-    that diverges to <m>+\infty</m> (respectively, <m>-\infty</m>).
-  </p>
-  <proposition xml:id="prop-subsequence-liminf-limsup-inequalities">
+    In fact, we proved a stronger statement: every bounded sequence contains a
+    subsequence that converges to its limit superior, and likewise a subsequence
+    that converges to its limit inferior. With a slight modification of
+    the proof, one can also show that if a sequence is not bounded above
+    (respectively, below), then it has a subsequence that diverges to
+    <m>+\infty</m> (respectively, <m>-\infty</m>).
+  </p> <proposition xml:id="prop-subsequence-liminf-limsup-inequalities">
     <statement>
       <p>
          For any subsequence <m>(x_{n_k})</m> of a sequence <m>(x_n)</m>,
 	 <md>
              \liminf_n x_n \le \liminf_k x_{n_k} \le \limsup_k x_{n_k} \le
-	     \limsup_n x_n. 
+	     \limsup_n x_n.
 	 </md></p>
-    </statement>
-    <proof>
+    </statement> <proof>
       <p>
         For each <m>n\in\N</m>, let <m>S_n:=\{x_m:m\ge n\}</m>, and for each
-        <m>k\in\N</m>, let
-        <md>
+        <m>k\in\N</m>, let <md>
           T_k:=\{x_{n_j}:j\ge k\}.
-        </md>
-        Then <m>T_k\subseteq S_{n_k}</m>, so
-        <md>
+        </md> Then <m>T_k\subseteq S_{n_k}</m>, so <md>
           \inf S_{n_k} \le \inf T_k \le \sup T_k \le \sup S_{n_k}
-        </md>
-        for every <m>k</m>.
-      </p>
-      <p>
-        If <m>(x_n)</m> is not bounded above, then
-        <m>\sup S_n=+\infty</m> for every <m>n</m>, and so
-        <m>\limsup_n x_n=+\infty</m>. In that case the last inequality is
-        automatic. Otherwise <m>(x_n)</m> is bounded above, so
-        <m>(\sup S_n)</m> is a real decreasing sequence converging to
-        <m>\limsup_n x_n</m>. Since <m>(\sup S_{n_k})</m> is a subsequence of
-        <m>(\sup S_n)</m>, it has the same limit by
-        <xref ref="prop-subsequence-of-convergent-sequence"/>. Also,
-        <m>\sup T_k \le \sup S_{n_k}</m> for every <m>k</m>, so
-        <m>\limsup_k x_{n_k} \le \limsup_n x_n</m>.
-      </p>
-      <p>
-        Similarly, if <m>(x_n)</m> is not bounded below, then
-        <m>\inf S_n=-\infty</m> for every <m>n</m>, and so
-        <m>\liminf_n x_n=-\infty</m>. In that case the first inequality is
-        automatic. Otherwise <m>(x_n)</m> is bounded below, so
-        <m>(\inf S_n)</m> is a real increasing sequence converging to
-        <m>\liminf_n x_n</m>. Since <m>(\inf S_{n_k})</m> is a subsequence of
-        <m>(\inf S_n)</m>, it has the same limit. Also,
-        <m>\inf S_{n_k} \le \inf T_k</m> for every <m>k</m>, so
-        <m>\liminf_n x_n \le \liminf_k x_{n_k}</m>.
-      </p>
-      <p>
+        </md> for every <m>k</m>.
+      </p> <p>
+        If <m>(x_n)</m> is not bounded above, then <m>\sup S_n=+\infty</m>
+        for every <m>n</m>, and so <m>\limsup_n x_n=+\infty</m>. In that
+        case the last inequality is automatic. Otherwise <m>(x_n)</m> is
+        bounded above, so <m>(\sup S_n)</m> is a real decreasing sequence
+        converging to <m>\limsup_n x_n</m>. Since <m>(\sup S_{n_k})</m> is
+        a subsequence of <m>(\sup S_n)</m>, it has the same limit by <xref
+        ref="prop-subsequence-of-convergent-sequence"/>. Also, <m>\sup T_k
+        \le \sup S_{n_k}</m> for every <m>k</m>, so <m>\limsup_k x_{n_k}
+        \le \limsup_n x_n</m>.
+      </p> <p>
+        Similarly, if <m>(x_n)</m> is not bounded below, then <m>\inf
+        S_n=-\infty</m> for every <m>n</m>, and so <m>\liminf_n x_n=-\infty</m>.
+        In that case the first inequality is automatic. Otherwise <m>(x_n)</m>
+        is bounded below, so <m>(\inf S_n)</m> is a real increasing sequence
+        converging to <m>\liminf_n x_n</m>. Since <m>(\inf S_{n_k})</m> is
+        a subsequence of <m>(\inf S_n)</m>, it has the same limit. Also,
+        <m>\inf S_{n_k} \le \inf T_k</m> for every <m>k</m>, so <m>\liminf_n
+        x_n \le \liminf_k x_{n_k}</m>.
+      </p> <p>
         Finally, <m>\inf T_k \le \sup T_k</m> for every <m>k</m>, so
-        <m>\liminf_k x_{n_k} \le \limsup_k x_{n_k}</m>. Combining the three
-        inequalities gives the result.
+        <m>\liminf_k x_{n_k} \le \limsup_k x_{n_k}</m>. Combining the
+        three inequalities gives the result.
       </p>
     </proof>
-  </proposition>
-  <p>
+  </proposition> <p>
       The follow application of the Bolzano-Weierstrass theorem will be used
       in our discussion of convergence tests for series later.
-  </p>
-  <theorem xml:id="thm-root-ratio-limsup-inequality">
+  </p> <theorem xml:id="thm-root-ratio-limsup-inequality">
     <statement>
       <p>
         Let <m>(x_n)</m> be a sequence of nonzero real numbers. Then
@@ -198,7 +273,7 @@
 	<m>n \gt 1</m>,
         
 	<md>
-	  \left| \frac{x_{n}}{x_1}\right| = \left| \frac{x_{n}}{x_n-1}\right|
+	\left| \frac{x_{n}}{x_1}\right| = \left| \frac{x_{n}}{x_{n-1}}\right|
 	  \cdots \left| \frac{x_{2}}{x_1}\right| \lt (L')^{n-1}.
 	</md> and so <md> |x_n|^{1/n} \lt c_n:=(L')^{1-1/n}|x_1|^{1/n}.  </md></p>
       <p>
@@ -210,7 +285,7 @@
 	 since <md>
 	       |x_{n_k}|^{1/n_k} \le c_{n_k}
 	 </md> for each <m>k</m>, letting <m>k \to \infty</m>, we conclude
-	 that <m>s \lt L'</m>.
+	 that <m>s \le L'</m>.
       </p>
     </proof>
   </theorem>
